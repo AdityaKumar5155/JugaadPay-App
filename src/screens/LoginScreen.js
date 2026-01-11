@@ -43,9 +43,22 @@ export default function LoginScreen({ navigation }) {
           <Text style={{ fontSize: 22, fontWeight: '700', marginBottom: 18, textAlign: 'center', color: '#007bff' }}>Login</Text>
           {error ? <Text style={{ color: 'red', marginBottom: 10, textAlign: 'center' }}>{error}</Text> : null}
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>Email</Text>
-          <TextInput autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            autoCapitalize="none"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>Password</Text>
-          <TextInput secureTextEntry value={password} onChangeText={setPassword} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 18, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            secureTextEntry
+            value={password}
+            onChangeText={setPassword}
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 18, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <TouchableOpacity onPress={onLogin} style={{ backgroundColor: '#007bff', borderRadius: 8, padding: 14, alignItems: 'center', marginBottom: 8 }} disabled={loading || !email || !password}>
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700', fontSize: 16 }}>Login</Text>}
           </TouchableOpacity>

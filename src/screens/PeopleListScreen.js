@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, FlatList, TouchableOpacity, TextInput, ActivityIndicator, Alert, Modal, RefreshControl } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, TextInput, ActivityIndicator, Alert, Modal, RefreshControl, KeyboardAvoidingView, Platform } from 'react-native';
 import client from '../api/client';
 
 export default function PeopleListScreen({ navigation }) {
@@ -193,17 +193,23 @@ export default function PeopleListScreen({ navigation }) {
 
       {/* Add Person Modal */}
       <Modal visible={showAddModal} animationType="slide" transparent onRequestClose={() => setShowAddModal(false)}>
-        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' }}>
-          <View style={{ backgroundColor: '#fff', padding: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16 }}>
-            <Text style={{ fontSize: 18, fontWeight: '600', marginBottom: 12 }}>Add Person</Text>
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
+        >
+          <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' }}>
+            <View style={{ backgroundColor: '#fff', padding: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16 }}>
+              <Text style={{ fontSize: 18, fontWeight: '600', marginBottom: 12 }}>Add Person</Text>
 
-            <TextInput
-              placeholder="First Name*"
-              value={form.first_name}
-              onChangeText={(t) => onChange('first_name', t)}
-              autoCapitalize="words"
-              style={{ borderWidth: 1, borderColor: errors.first_name ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6 }}
-            />
+              <TextInput
+                placeholder="First Name*"
+                value={form.first_name}
+                onChangeText={(t) => onChange('first_name', t)}
+                autoCapitalize="words"
+                style={{ borderWidth: 1, borderColor: errors.first_name ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6, backgroundColor: '#fff', color: '#000' }}
+                placeholderTextColor="#888"
+              />
             {errors.first_name ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.first_name}</Text> : null}
 
             <TextInput
@@ -211,7 +217,8 @@ export default function PeopleListScreen({ navigation }) {
               value={form.last_name}
               onChangeText={(t) => onChange('last_name', t)}
               autoCapitalize="words"
-              style={{ borderWidth: 1, borderColor: errors.last_name ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6 }}
+              style={{ borderWidth: 1, borderColor: errors.last_name ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6, backgroundColor: '#fff', color: '#000' }}
+              placeholderTextColor="#888"
             />
             {errors.last_name ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.last_name}</Text> : null}
 
@@ -221,7 +228,8 @@ export default function PeopleListScreen({ navigation }) {
               onChangeText={(t) => onChange('mobile', t.replace(/[^0-9]/g, ''))}
               keyboardType="phone-pad"
               maxLength={10}
-              style={{ borderWidth: 1, borderColor: errors.mobile ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6 }}
+              style={{ borderWidth: 1, borderColor: errors.mobile ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6, backgroundColor: '#fff', color: '#000' }}
+              placeholderTextColor="#888"
             />
             {errors.mobile ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.mobile}</Text> : null}
 
@@ -231,7 +239,8 @@ export default function PeopleListScreen({ navigation }) {
               onChangeText={(t) => onChange('email', t)}
               keyboardType="email-address"
               autoCapitalize="none"
-              style={{ borderWidth: 1, borderColor: errors.email ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6 }}
+              style={{ borderWidth: 1, borderColor: errors.email ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6, backgroundColor: '#fff', color: '#000' }}
+              placeholderTextColor="#888"
             />
             {errors.email ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.email}</Text> : null}
 
@@ -240,7 +249,8 @@ export default function PeopleListScreen({ navigation }) {
               value={form.nickname}
               onChangeText={(t) => onChange('nickname', t)}
               autoCapitalize="words"
-              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginBottom: 12 }}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginBottom: 12, backgroundColor: '#fff', color: '#000' }}
+              placeholderTextColor="#888"
             />
 
             <View style={{ flexDirection: 'row', gap: 12 }}>
@@ -251,8 +261,9 @@ export default function PeopleListScreen({ navigation }) {
                 {submitting ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '600' }}>Create</Text>}
               </TouchableOpacity>
             </View>
+            </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );

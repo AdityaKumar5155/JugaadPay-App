@@ -76,7 +76,8 @@ export default function ResetPasswordScreen({ navigation }) {
             keyboardType="email-address"
             value={email}
             onChangeText={(t) => { setEmail(t); setErrors(prev => ({ ...prev, email: undefined })); }}
-            style={{ borderWidth: 1, borderColor: errors.email ? 'red' : '#ccc', borderRadius: 8, marginBottom: 8, padding: 12, backgroundColor: '#f9f9f9' }}
+            style={{ borderWidth: 1, borderColor: errors.email ? 'red' : '#ccc', borderRadius: 8, marginBottom: 8, padding: 12, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
           />
           {errors.email ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.email}</Text> : null}
 
@@ -90,7 +91,8 @@ export default function ResetPasswordScreen({ navigation }) {
             value={otp}
             onChangeText={(t) => { setOtp(t); setErrors(prev => ({ ...prev, otp: undefined })); }}
             keyboardType="number-pad"
-            style={{ borderWidth: 1, borderColor: errors.otp ? 'red' : '#ccc', borderRadius: 8, marginBottom: 8, padding: 12, backgroundColor: '#f9f9f9' }}
+            style={{ borderWidth: 1, borderColor: errors.otp ? 'red' : '#ccc', borderRadius: 8, marginBottom: 8, padding: 12, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
           />
           {errors.otp ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.otp}</Text> : null}
 
@@ -99,7 +101,8 @@ export default function ResetPasswordScreen({ navigation }) {
             secureTextEntry
             value={newPassword}
             onChangeText={(t) => { setNewPassword(t); setErrors(prev => ({ ...prev, newPassword: undefined })); }}
-            style={{ borderWidth: 1, borderColor: errors.newPassword ? 'red' : '#ccc', borderRadius: 8, marginBottom: 12, padding: 12, backgroundColor: '#f9f9f9' }}
+            style={{ borderWidth: 1, borderColor: errors.newPassword ? 'red' : '#ccc', borderRadius: 8, marginBottom: 12, padding: 12, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
           />
           {errors.newPassword ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.newPassword}</Text> : null}
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity, Modal, TextInput, ActivityIndicator, Alert, RefreshControl, Platform, ScrollView } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, Modal, TextInput, ActivityIndicator, Alert, RefreshControl, Platform, ScrollView, KeyboardAvoidingView } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 // Helper to format date/time for display
@@ -215,7 +215,7 @@ export default function TransactionsListScreen({ navigation }) {
             <Picker
               selectedValue={filterMonth}
               onValueChange={(v) => setFilterMonth(v)}
-              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff' }}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff', color: '#000' }}
             >
               <Picker.Item label="All" value="" />
               <Picker.Item label="Jan" value="1" />
@@ -237,7 +237,7 @@ export default function TransactionsListScreen({ navigation }) {
             <Picker
               selectedValue={filterYear}
               onValueChange={(v) => setFilterYear(v)}
-              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff' }}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff', color: '#000' }}
             >
               <Picker.Item label="All" value="" />
               {years.map((y) => (
@@ -250,7 +250,7 @@ export default function TransactionsListScreen({ navigation }) {
             <Picker
               selectedValue={filterType}
               onValueChange={(v) => setFilterType(v)}
-              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff' }}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff', color: '#000' }}
             >
               <Picker.Item label="All" value="" />
               <Picker.Item label="Sent" value="Sent" />
@@ -362,9 +362,14 @@ export default function TransactionsListScreen({ navigation }) {
       </TouchableOpacity>
       {/* Add Transaction Modal */}
       <Modal visible={showAddModal} animationType="slide" transparent onRequestClose={() => setShowAddModal(false)}>
-        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' }}>
-          <View style={{ backgroundColor: '#fff', padding: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16, maxHeight: '90%' }}>
-            <ScrollView contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
+        >
+          <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' }}>
+            <View style={{ backgroundColor: '#fff', padding: 16, borderTopLeftRadius: 16, borderTopRightRadius: 16, maxHeight: '90%' }}>
+              <ScrollView contentContainerStyle={{ paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
               <Text style={{ fontSize: 18, fontWeight: '600', marginBottom: 12 }}>Add Transaction</Text>
               <View style={{ flexDirection: 'row', marginBottom: 12 }}>
                 <TouchableOpacity onPress={() => setTxnType('Sent')} style={{ flex: 1, backgroundColor: txnType === 'Sent' ? '#007bff' : '#eee', padding: 10, borderRadius: 8, alignItems: 'center', marginRight: 4 }}>
@@ -441,7 +446,8 @@ export default function TransactionsListScreen({ navigation }) {
                 placeholder="Description"
                 value={form.description}
                 onChangeText={(t) => onChange('description', t)}
-                style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginBottom: 6 }}
+                style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 12, marginBottom: 6, backgroundColor: '#fff', color: '#000' }}
+                placeholderTextColor="#888"
                 maxLength={255}
               />
               {txnType === 'Sent' ? (
@@ -473,8 +479,8 @@ export default function TransactionsListScreen({ navigation }) {
                             selectedValue={p.payee_id}
                             onValueChange={(v) => setPayee(idx, 'payee_id', v)}
                             enabled={!fetchingPeople}
-                            style={{ fontSize: 15, paddingLeft: 8, width: '100%' }}
-                            itemStyle={{ fontSize: 15 }}
+                            style={{ fontSize: 15, paddingLeft: 8, width: '100%', color: '#000' }}
+                            itemStyle={{ fontSize: 15, color: '#000' }}
                           >
                             <Picker.Item label="Select payee" value="" />
                             {people.filter((person) => !person.is_self).map((person) => (
@@ -490,8 +496,9 @@ export default function TransactionsListScreen({ navigation }) {
                           value={p.amount}
                           onChangeText={(t) => setPayee(idx, 'amount', t.replace(/[^0-9.]/g, ''))}
                           keyboardType="decimal-pad"
-                          style={{ borderWidth: 1, borderColor: errors[`payee_amount_${idx}`] ? 'red' : '#ccc', borderRadius: 8, padding: 10, backgroundColor: '#fff', marginBottom: 2, height: 44, minHeight: 44, textAlignVertical: 'center', width: '100%' }}
+                          style={{ borderWidth: 1, borderColor: errors[`payee_amount_${idx}`] ? 'red' : '#ccc', borderRadius: 8, padding: 10, backgroundColor: '#fff', marginBottom: 2, height: 44, minHeight: 44, textAlignVertical: 'center', width: '100%', color: '#000' }}
                           placeholder="Amount"
+                          placeholderTextColor="#888"
                         />
                         {errors[`payee_amount_${idx}`] ? <Text style={{ color: 'red', marginBottom: 2 }}>{errors[`payee_amount_${idx}`]}</Text> : null}
                       </View>
@@ -514,6 +521,7 @@ export default function TransactionsListScreen({ navigation }) {
                       selectedValue={form.payer_id}
                       onValueChange={(v) => onChange('payer_id', v)}
                       enabled={!fetchingPeople}
+                      style={{ color: '#000' }}
                     >
                       <Picker.Item label="Select payer" value="" />
                       {people.filter((person) => !person.is_self).map((person) => (
@@ -529,7 +537,8 @@ export default function TransactionsListScreen({ navigation }) {
                     value={form.amount}
                     onChangeText={(t) => onChange('amount', t.replace(/[^0-9.]/g, ''))}
                     keyboardType="decimal-pad"
-                    style={{ borderWidth: 1, borderColor: errors.amount ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6 }}
+                    style={{ borderWidth: 1, borderColor: errors.amount ? 'red' : '#ccc', borderRadius: 8, padding: 12, marginBottom: 6, backgroundColor: '#fff', color: '#000' }}
+                    placeholderTextColor="#888"
                   />
                   {errors.amount ? <Text style={{ color: 'red', marginBottom: 8 }}>{errors.amount}</Text> : null}
                 </>
@@ -542,9 +551,10 @@ export default function TransactionsListScreen({ navigation }) {
                   {submitting ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '600' }}>Create</Text>}
                 </TouchableOpacity>
               </View>
-            </ScrollView>
+              </ScrollView>
+            </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );

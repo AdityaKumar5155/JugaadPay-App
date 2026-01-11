@@ -54,24 +54,58 @@ export default function SignupScreen({ navigation }) {
           {error ? <Text style={{ color: 'red', marginBottom: 10, textAlign: 'center' }}>{error}</Text> : null}
           {success ? <Text style={{ color: '#28a745', marginBottom: 10, textAlign: 'center' }}>{success}</Text> : null}
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>Email</Text>
-          <TextInput autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            autoCapitalize="none"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <TouchableOpacity onPress={sendOtp} style={{ backgroundColor: '#007bff', borderRadius: 8, padding: 12, alignItems: 'center', marginBottom: 12 }} disabled={loading || !email}>
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '600' }}>Send OTP</Text>}
           </TouchableOpacity>
           {otpSent && (
             <>
               <Text style={{ fontWeight: '600', marginBottom: 4 }}>OTP</Text>
-              <TextInput value={otp} onChangeText={setOtp} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#f9f9f9' }} />
+              <TextInput
+                value={otp}
+                onChangeText={setOtp}
+                style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#fff', color: '#000' }}
+                placeholderTextColor="#888"
+              />
             </>
           )}
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>First Name</Text>
-          <TextInput value={first_name} onChangeText={setFirstName} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            value={first_name}
+            onChangeText={setFirstName}
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>Last Name</Text>
-          <TextInput value={last_name} onChangeText={setLastName} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            value={last_name}
+            onChangeText={setLastName}
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>Mobile</Text>
-          <TextInput value={mobile} onChangeText={setMobile} keyboardType="phone-pad" style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            value={mobile}
+            onChangeText={setMobile}
+            keyboardType="phone-pad"
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 12, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <Text style={{ fontWeight: '600', marginBottom: 4 }}>Password</Text>
-          <TextInput secureTextEntry value={password} onChangeText={setPassword} style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 18, padding: 10, backgroundColor: '#f9f9f9' }} />
+          <TextInput
+            secureTextEntry
+            value={password}
+            onChangeText={setPassword}
+            style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, marginBottom: 18, padding: 10, backgroundColor: '#fff', color: '#000' }}
+            placeholderTextColor="#888"
+          />
           <TouchableOpacity onPress={onSignup} style={{ backgroundColor: '#28a745', borderRadius: 8, padding: 14, alignItems: 'center', marginBottom: 8 }} disabled={loading || !otpSent || !email || !password || !first_name || !otp}>
             {loading ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700', fontSize: 16 }}>Sign Up</Text>}
           </TouchableOpacity>
