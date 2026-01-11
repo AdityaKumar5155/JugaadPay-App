@@ -13,7 +13,6 @@ function formatDateTime(dt) {
   }
 }
 import client from '../api/client';
-import { getSelfPerson } from '../api/selfPerson';
 
 export default function TransactionsListScreen({ navigation }) {
   const [txns, setTxns] = useState([]);
@@ -40,7 +39,7 @@ export default function TransactionsListScreen({ navigation }) {
   const fetchTxns = async () => {
     setLoading(true);
     try {
-      const res = await client.get('/transactions/page/1');
+      const res = await client.get('/transactions');
       setTxns(res?.data?.data?.transactions || []);
     } catch (e) {}
     setLoading(false);
@@ -60,7 +59,7 @@ export default function TransactionsListScreen({ navigation }) {
     setShowAddModal(true);
     setFetchingPeople(true);
     try {
-      const res = await client.get('/persons/page/1');
+      const res = await client.get('/persons');
       const persons = res?.data?.data?.persons || [];
       setPeople(persons);
       const self = persons.find((p) => p.is_self);
@@ -397,13 +396,13 @@ export default function TransactionsListScreen({ navigation }) {
                     }}>
                       <View style={{ width: '100%' }}>
                         <Text style={{ fontSize: 13, color: '#555', marginBottom: 4 }}>Payee</Text>
-                        <View style={{ borderWidth: 1, borderColor: errors[`payee_id_${idx}`] ? 'red' : '#ccc', borderRadius: 8, marginBottom: 8, backgroundColor: '#fff', height: 44, justifyContent: 'center', paddingLeft: 8 }}>
+                        <View style={{ borderWidth: 1, borderColor: errors[`payee_id_${idx}`] ? 'red' : '#ccc', borderRadius: 8, marginBottom: 8, backgroundColor: '#fff', paddingLeft: 8 }}>
                           <Picker
                             selectedValue={p.payee_id}
                             onValueChange={(v) => setPayee(idx, 'payee_id', v)}
                             enabled={!fetchingPeople}
-                            style={{ height: 44, minHeight: 44, fontSize: 15, paddingLeft: 8, width: '100%' }}
-                            itemStyle={{ height: 44, minHeight: 44, fontSize: 15 }}
+                            style={{ fontSize: 15, paddingLeft: 8, width: '100%' }}
+                            itemStyle={{ fontSize: 15 }}
                           >
                             <Picker.Item label="Select payee" value="" />
                             {people.filter((person) => !person.is_self).map((person) => (
@@ -438,7 +437,7 @@ export default function TransactionsListScreen({ navigation }) {
               {txnType === 'Received' && selfPerson ? (
                 <>
                   <Text style={{ fontWeight: '600', marginTop: 8, marginBottom: 4 }}>Payer (Not Self)</Text>
-                  <View style={{ borderWidth: 1, borderColor: errors.payer_id ? 'red' : '#ccc', borderRadius: 8, marginBottom: 6 }}>
+                  <View style={{ borderWidth: 1, borderColor: errors.payer_id ? 'red' : '#ccc', borderRadius: 8, marginBottom: 6, backgroundColor: '#fff', paddingLeft: 8 }}>
                     <Picker
                       selectedValue={form.payer_id}
                       onValueChange={(v) => onChange('payer_id', v)}
