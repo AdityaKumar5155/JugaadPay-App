@@ -18,6 +18,10 @@ export default function TransactionsListScreen({ navigation }) {
   const [txns, setTxns] = useState([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  // Filters
+  const [filterMonth, setFilterMonth] = useState(''); // 1-12
+  const [filterYear, setFilterYear] = useState('');
+  const [filterType, setFilterType] = useState(''); // '', 'Sent', 'Received'
   const [showAddModal, setShowAddModal] = useState(false);
   const [form, setForm] = useState({
     amount: '',
@@ -36,18 +40,33 @@ export default function TransactionsListScreen({ navigation }) {
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [tempDateAndroid, setTempDateAndroid] = useState(new Date());
 
+  const currentYear = new Date().getFullYear();
+  const years = [];
+  for (let y = currentYear; y >= 2000; y -= 1) {
+    years.push(String(y));
+  }
+
   const fetchTxns = async () => {
     setLoading(true);
     try {
-      const res = await client.get('/transactions');
+      const params = {};
+      if (filterMonth) params.month = Number(filterMonth);
+      if (filterYear) params.year = Number(filterYear);
+      if (filterType) params.type = filterType;
+      console.log('Fetching transactions with params:', params);
+      const res = await client.get('/transactions?' + new URLSearchParams(params).toString());
+      console.log('Fetched transactions response:', res?.data);
       setTxns(res?.data?.data?.transactions || []);
-    } catch (e) {}
+    } catch (e) {
+      Alert.alert('Error', 'An error occurred while fetching transactions.');
+      console.error('Error fetching transactions:', e);
+    }
     setLoading(false);
   };
 
   useEffect(() => {
     fetchTxns();
-  }, []);
+  }, [filterMonth, filterYear, filterType]);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -187,6 +206,59 @@ export default function TransactionsListScreen({ navigation }) {
 
   return (
     <View style={{ flex: 1 }}>
+      {/* Filters */}
+      <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4, backgroundColor: '#f8f9fb' }}>
+        <Text style={{ fontWeight: '600', marginBottom: 6 }}>Filters</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1, marginRight: 6 }}>
+            <Text style={{ fontSize: 12, color: '#555', marginBottom: 2 }}>Month</Text>
+            <Picker
+              selectedValue={filterMonth}
+              onValueChange={(v) => setFilterMonth(v)}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff' }}
+            >
+              <Picker.Item label="All" value="" />
+              <Picker.Item label="Jan" value="1" />
+              <Picker.Item label="Feb" value="2" />
+              <Picker.Item label="Mar" value="3" />
+              <Picker.Item label="Apr" value="4" />
+              <Picker.Item label="May" value="5" />
+              <Picker.Item label="Jun" value="6" />
+              <Picker.Item label="Jul" value="7" />
+              <Picker.Item label="Aug" value="8" />
+              <Picker.Item label="Sep" value="9" />
+              <Picker.Item label="Oct" value="10" />
+              <Picker.Item label="Nov" value="11" />
+              <Picker.Item label="Dec" value="12" />
+            </Picker>
+          </View>
+          <View style={{ flex: 1, marginHorizontal: 6 }}>
+            <Text style={{ fontSize: 12, color: '#555', marginBottom: 2 }}>Year</Text>
+            <Picker
+              selectedValue={filterYear}
+              onValueChange={(v) => setFilterYear(v)}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff' }}
+            >
+              <Picker.Item label="All" value="" />
+              {years.map((y) => (
+                <Picker.Item key={y} label={y} value={y} />
+              ))}
+            </Picker>
+          </View>
+          <View style={{ flex: 1, marginLeft: 6 }}>
+            <Text style={{ fontSize: 12, color: '#555', marginBottom: 2 }}>Type</Text>
+            <Picker
+              selectedValue={filterType}
+              onValueChange={(v) => setFilterType(v)}
+              style={{ borderWidth: 1, borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff' }}
+            >
+              <Picker.Item label="All" value="" />
+              <Picker.Item label="Sent" value="Sent" />
+              <Picker.Item label="Received" value="Received" />
+            </Picker>
+          </View>
+        </View>
+      </View>
       <FlatList
         data={txns}
         keyExtractor={(item) => String(item.id)}

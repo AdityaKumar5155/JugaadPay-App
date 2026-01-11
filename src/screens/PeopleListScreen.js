@@ -20,7 +20,7 @@ export default function PeopleListScreen({ navigation }) {
   const fetchPeople = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await client.get('/persons/page/1');
+      const res = await client.get('/persons');
       setPeople(res?.data?.data?.persons || []);
     } catch (e) {
       // Optionally show an error
